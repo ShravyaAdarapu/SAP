@@ -1,0 +1,17 @@
+<div class="dashboard">
+  <aside class="sidebar">
+    <h1 class="logo">Dashboard</h1>
+    @if (user(); as u) {
+      <p class="user-name">{{ u.name }}</p>
+    }
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Home</a>
+      <a routerLink="/items" routerLinkActive="active" class="nav-link">Items</a>
+      <a routerLink="/items/new" routerLinkActive="active" class="nav-link">Add Item</a>
+    </nav>
+    <button type="button" class="logout-btn" (click)="logout()">Log out</button>
+  </aside>
+  <main class="main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

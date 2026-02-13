@@ -1,0 +1,44 @@
+<div class="item-list">
+  <header class="header">
+    <h2>Items</h2>
+    <a routerLink="/items/new" class="btn btn-primary">Add Item</a>
+  </header>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of items; track item.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/items', 'edit', item.id]" class="title-link">{{ item.title }}</a>
+            </td>
+            <td>{{ item.category }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(item.status)">{{ item.status }}</span>
+            </td>
+            <td>{{ item.createdAt | date:'short' }}</td>
+            <td class="actions">
+              <a [routerLink]="['/items', 'edit', item.id]" class="btn btn-sm btn-ghost">Edit</a>
+              <button type="button" class="btn btn-sm btn-danger" (click)="deleteItem(item.id, $event)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty">No items yet. <a routerLink="/items/new">Add one</a>.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

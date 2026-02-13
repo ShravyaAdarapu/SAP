@@ -1,0 +1,46 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Create account</h1>
+    <p class="subtitle">Register to get started with the dashboard.</p>
+
+    @if (errorMessage) {
+      <div class="error-banner">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Your name" autocomplete="name" />
+        @if (form.get('name')?.invalid && form.get('name')?.touched) {
+          <span class="error">Name is required</span>
+        }
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <span class="error">Enter a valid email</span>
+        }
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="At least 6 characters" autocomplete="new-password" />
+        @if (form.get('password')?.invalid && form.get('password')?.touched) {
+          <span class="error">Password must be at least 6 characters</span>
+        }
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Repeat password" autocomplete="new-password" />
+        @if (form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched) {
+          <span class="error">Please confirm your password</span>
+        }
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Register</button>
+    </form>
+
+    <p class="footer">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>

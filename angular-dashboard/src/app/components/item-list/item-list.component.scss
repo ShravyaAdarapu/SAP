@@ -1,0 +1,142 @@
+.item-list {
+  max-width: 960px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1a1d29;
+}
+
+.table-wrap {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e4e6eb;
+}
+
+.table th {
+  background: #f7f8fa;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #65676b;
+}
+
+.table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.title-link {
+  color: #1a1d29;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    color: #5c7cfa;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &.status-active {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  &.status-pending {
+    background: #fff3cd;
+    color: #856404;
+  }
+
+  &.status-completed {
+    background: #cce5ff;
+    color: #004085;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.empty {
+  text-align: center;
+  color: #65676b;
+  padding: 2rem !important;
+
+  a {
+    color: #5c7cfa;
+    text-decoration: none;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+
+  &.btn-primary {
+    background: #5c7cfa;
+    color: #fff;
+
+    &:hover {
+      background: #4c6ef5;
+    }
+  }
+
+  &.btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  &.btn-ghost {
+    background: transparent;
+    color: #5c7cfa;
+
+    &:hover {
+      background: rgba(92, 124, 250, 0.1);
+    }
+  }
+
+  &.btn-danger {
+    background: transparent;
+    color: #e03131;
+
+    &:hover {
+      background: rgba(224, 49, 49, 0.1);
+    }
+  }
+}
